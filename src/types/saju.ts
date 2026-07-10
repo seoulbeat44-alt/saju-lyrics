@@ -1,9 +1,11 @@
 export type Gender = "male" | "female";
+export type CalendarType = "solar" | "lunar";
 
 export interface SajuFormData {
   year: number;
   month: number;
   day: number;
+  calendarType: CalendarType;
   hour?: number;
   minute?: number;
   gender: Gender;
@@ -14,6 +16,7 @@ export interface SajuFormInput {
   year: string;
   month: string;
   day: string;
+  calendarType: CalendarType;
   hour: string;
   minute: string;
   gender: Gender | "";
@@ -24,6 +27,7 @@ export const initialFormInput: SajuFormInput = {
   year: "",
   month: "",
   day: "",
+  calendarType: "solar",
   hour: "",
   minute: "",
   gender: "",
@@ -43,6 +47,7 @@ export function parseFormInput(input: SajuFormInput): SajuFormData | null {
     year,
     month,
     day,
+    calendarType: input.calendarType,
     gender: input.gender,
     knowsBirthTime: input.knowsBirthTime,
   };

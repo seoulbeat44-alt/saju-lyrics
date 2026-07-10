@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import {
   initialFormInput,
   parseFormInput,
+  type CalendarType,
   type Gender,
   type SajuFormInput,
 } from "@/types/saju";
@@ -91,8 +92,43 @@ export default function SajuForm() {
         <div>
           <h2 className="text-lg font-semibold text-white">생년월일</h2>
           <p className="mt-1 text-sm text-slate-400">
-            양력 기준으로 입력해 주세요.
+            {form.calendarType === "solar"
+              ? "양력 기준으로 입력해 주세요."
+              : "음력 기준으로 입력해 주세요."}
           </p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          {(
+            [
+              { value: "solar", label: "양력" },
+              { value: "lunar", label: "음력" },
+            ] as const
+          ).map((option) => {
+            const selected = form.calendarType === option.value;
+            return (
+              <label
+                key={option.value}
+                className={`flex cursor-pointer items-center justify-center rounded-lg border px-4 py-3 text-sm font-medium transition ${
+                  selected
+                    ? "border-violet-500 bg-violet-500/15 text-violet-200"
+                    : "border-slate-700 bg-slate-900/50 text-slate-300 hover:border-slate-600"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="calendarType"
+                  value={option.value}
+                  checked={selected}
+                  onChange={() =>
+                    updateField("calendarType", option.value as CalendarType)
+                  }
+                  className="sr-only"
+                />
+                {option.label}
+              </label>
+            );
+          })}
         </div>
 
         <div className="grid grid-cols-3 gap-3 sm:gap-4">
